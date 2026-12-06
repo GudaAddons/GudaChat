@@ -369,7 +369,7 @@ function ns.RegisterLogCapture()
     local function Mark(event)
         if marked[event] then return end
         marked[event] = true
-        ChatFrame_AddMessageEventFilter(event, MarkChatEvent)
+        ChatFrame_AddMessageEventFilter(event, ns.DevWrap("MarkChatEvent", MarkChatEvent))
     end
 
     if ChatTypeInfo then

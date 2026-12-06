@@ -239,8 +239,7 @@ local function NotificationToggle(label, key)
 end
 
 local function AddonVersion()
-    local getter = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
-    return getter and getter(addonName, "Version") or ""
+    return ns.version
 end
 
 ---------------------------------------------------------------------------

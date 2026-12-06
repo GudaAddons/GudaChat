@@ -230,7 +230,7 @@ local function OnHyperlinkLeave()
 end
 
 function ns.EnableChannelAbbrev()
-    ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL", FilterAbbrevChannel)
+    ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL", ns.DevWrap("FilterAbbrevChannel", FilterAbbrevChannel))
 
     -- Every client fires these through EventRegistry from the chat frame mixin, which
     -- also covers windows opened later. Fall back to per-frame hooks without it.

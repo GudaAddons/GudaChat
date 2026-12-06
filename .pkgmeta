@@ -1,0 +1,6 @@
+package-as: GudaChat
+
+ignore:
+  - docs
+  - tests
+  - README.md

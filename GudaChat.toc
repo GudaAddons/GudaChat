@@ -2,9 +2,10 @@
 ## Title: GudaChat
 ## Notes: Custom chat addon
 ## Author: Vati
-## Version: 2.3.3
+## Version: @project-version@
 ## SavedVariables: GudaChatDB
 ## SavedVariablesPerCharacter: GudaChatCharDB
+## OptionalDeps: GudaChat_Dev
 ## IconTexture: Interface\AddOns\GudaChat\Assets\logo.png
 
 ## Category: Guda

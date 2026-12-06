@@ -314,6 +314,6 @@ end
 
 function ns.EnableEmojis()
     for _, channel in ipairs(ns.CHAT_MSG_CHANNELS) do
-        ChatFrame_AddMessageEventFilter(channel, FilterAddEmojis)
+        ChatFrame_AddMessageEventFilter(channel, ns.DevWrap("FilterAddEmojis", FilterAddEmojis))
     end
 end

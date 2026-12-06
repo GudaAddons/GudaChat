@@ -160,7 +160,7 @@ local LEVEL_CHANNELS = {
 
 function ns.EnableLevelDisplay()
     for _, channel in ipairs(LEVEL_CHANNELS) do
-        ChatFrame_AddMessageEventFilter(channel, FilterAddLevel)
+        ChatFrame_AddMessageEventFilter(channel, ns.DevWrap("FilterAddLevel", FilterAddLevel))
     end
 end
 
@@ -288,9 +288,9 @@ end
 
 function ns.EnableCopyLinks()
     for _, channel in ipairs(ns.CHAT_MSG_CHANNELS) do
-        ChatFrame_AddMessageEventFilter(channel, FilterAddURLLinks)
+        ChatFrame_AddMessageEventFilter(channel, ns.DevWrap("FilterAddURLLinks", FilterAddURLLinks))
     end
-    ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", FilterAddURLLinks)
+    ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", ns.DevWrap("FilterAddURLLinks", FilterAddURLLinks))
 end
 
 ---------------------------------------------------------------------------
@@ -426,6 +426,6 @@ end
 function ns.EnableNameHighlight()
     BuildNameHighlight()
     for _, channel in ipairs(NAME_HIGHLIGHT_CHANNELS) do
-        ChatFrame_AddMessageEventFilter(channel, FilterHighlightName)
+        ChatFrame_AddMessageEventFilter(channel, ns.DevWrap("FilterHighlightName", FilterHighlightName))
     end
 end

@@ -475,7 +475,7 @@ loader:SetScript("OnEvent", function(self, event, arg1)
         ns.ReapplyChatFrame1Geometry = ReapplyChatFrame1Geometry
 
         if UIParent_ManageFramePositions then
-            hooksecurefunc("UIParent_ManageFramePositions", ReapplyChatFrame1Geometry)
+            hooksecurefunc("UIParent_ManageFramePositions", function() ns.ReapplyChatFrame1Geometry() end)
         end
         ns.HookEditModeChatPosition()
 
@@ -560,7 +560,7 @@ loader:SetScript("OnEvent", function(self, event, arg1)
         end
 
         ns.ReplayHistory()
-        DEFAULT_CHAT_FRAME:AddMessage("|cff00ccffGudaChat|r " .. L["LOADED"])
+        DEFAULT_CHAT_FRAME:AddMessage("|cff00ccffGudaChat|r " .. ns.version .. " " .. L["LOADED"])
         self:UnregisterEvent("PLAYER_ENTERING_WORLD")
     end
 end)

@@ -1,5 +1,21 @@
 local addonName, ns = ...
 
+-- Version from the TOC (works on every client). The packager fills @project-version@ in
+-- from the git tag; an unpackaged checkout still holds the raw token, so it shows "dev".
+local GetMetadata = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+local tocVersion = GetMetadata and GetMetadata(addonName, "Version")
+ns.version = (tocVersion and not tocVersion:find("@", 1, true)) and tocVersion or "dev"
+
+-- Optional developer companion (GudaChat_Dev, listed in OptionalDeps so it loads first).
+-- Players never have it: ns.Dev stays nil and DevWrap returns the function unchanged.
+if type(GudaChat_Dev) == "table" and type(GudaChat_Dev.Attach) == "function" then
+    GudaChat_Dev.Attach(ns)
+end
+function ns.DevWrap(name, fn)
+    if ns.Dev and ns.Dev.Wrap then return ns.Dev.Wrap(name, fn) end
+    return fn
+end
+
 ---------------------------------------------------------------------------
 -- Helpers
 ---------------------------------------------------------------------------
@@ -346,7 +362,7 @@ local function SettleChatPosition()
         local drift = math.abs((x or 0) - (p.x or 0)) + math.abs((y or 0) - (p.y or 0))
         if point == p.point and relPoint == p.relPoint and drift <= CLAMP_SETTLE_MAX then
             -- A genuine clamp nudge: record where it actually landed
-            SaveChatPosition()
+            ns.SaveChatPosition()
         elseif ns.ReapplyChatFrame1Geometry then
             -- Something relocated the frame outright (Blizzard restoring its own
             -- chat layout). Put it back instead of saving over the position the
@@ -404,7 +420,7 @@ end
 local function OnEditModeDragStop()
     if not editModeDragging then return end
     editModeDragging = false
-    SaveChatPosition()
+    ns.SaveChatPosition()
     ns.cf1PositionLocked = true
 end
 
