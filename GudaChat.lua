@@ -389,10 +389,13 @@ loader:SetScript("OnEvent", function(self, event, arg1)
             hooksecurefunc("FCF_DockUpdate", RememberWindows)
         end
 
-        -- Auto-select renamed window and refresh tab label
+        -- Auto-select renamed window and refresh tab label. Blizzard also names every
+        -- window on UPDATE_CHAT_WINDOWS (FloatingChatFrame_Update passes doNotSave = true);
+        -- that is a reload of the names, not a rename, and selecting there left whichever
+        -- window was named last (often the combat log) selected after a login.
         if FCF_SetWindowName then
-            hooksecurefunc("FCF_SetWindowName", function(chatFrame)
-                if chatFrame then
+            hooksecurefunc("FCF_SetWindowName", function(chatFrame, _, doNotSave)
+                if chatFrame and not doNotSave then
                     ns.SafeSelectDockFrame(chatFrame)
                 end
             end)
