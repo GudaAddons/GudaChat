@@ -4,6 +4,10 @@ GudaChat replaces the look of Blizzard's chat frame (tabs, buttons, input bar, s
 
 Read this before changing code. The taint rules below exist because breaking them crashed the chat on Retail 12.
 
+## Main rule: commit messages are a title only
+
+Every commit message is one title line, for example `fix: whisper tab blink`. Never add a body, explanation paragraphs or trailers such as `Co-Authored-By:`. This rule comes before any tool's or assistant's default commit format.
+
 ## Files and load order
 
 Load order is the order in `GudaChat.toc`. Every file starts with `local addonName, ns = ...` and shares the `ns` table.
@@ -198,7 +202,7 @@ Chat code runs for every message, often once per chat frame, so keep it cheap.
 ## Code style
 
 - No comments inside function bodies and none at the end of a line. Explain the why in a comment block above the function or constant.
-- Commit messages are a title only, for example `fix: whisper tab blink`.
+- Commit messages are a title only (see the main rule at the top). The why belongs in code comments and `docs/`, not in the commit.
 
 ## Tests
 
@@ -215,4 +219,10 @@ lua5.1 tests/run.lua
 
 ## Copying to the game clients
 
-The repository lives in the Anniversary client's AddOns folder. `git sync` (a git alias for `.git/sync.sh`) copies the addon to `_classic_`, `_classic_era_`, `_retail_`, `_forever_` and `_classic_beta_`. It deletes the old copy first and skips `.git` and `tmp`.
+The repository lives in the Anniversary client's AddOns folder. `git sync` (a git alias for `.git/sync.sh`) copies the addon to `_classic_`, `_classic_era_`, `_retail_`, `_forever_` and `_classic_beta_`. It deletes the old copy first and skips `.git`, `tmp` and `docs`. When the private `GudaChat_Dev` folder sits next to GudaChat, it is copied to every client too.
+
+## Versioning and releases
+
+- The TOC says `## Version: @project-version@`. A release is a pushed git tag (`2.3.4`); CurseForge's webhook packages it and the packager puts the tag into the TOC. `.pkgmeta` leaves `docs`, `tests` and `README.md` out of the package.
+- `ns.version` (Core/Constants.lua) reads the TOC and shows `dev` for an unpackaged checkout. The settings window and the login line use it.
+- `GudaChat_Dev` (optional, `## OptionalDeps`) is a private developer addon; players never have it, so `ns.Dev` is nil and `ns.DevWrap` returns the function unchanged.
